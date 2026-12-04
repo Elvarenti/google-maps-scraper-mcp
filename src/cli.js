@@ -43,8 +43,9 @@ Output (search, reviews, photos):
   --csv    CSV of places / reviews / photos; other fields go to stderr as JSON
 
 Environment:
-  MAPEXPORTER_API_KEY   API key from https://mapexporter.app/dashboard/api/ (required for calls)
-  MAPEXPORTER_MCP_URL   Remote MCP endpoint (default https://mapexporter.app/mcp)
+  MAPEXPORTER_API_KEY     API key from https://mapexporter.app/dashboard/api/ (required for calls)
+  MAPEXPORTER_MCP_URL     Remote MCP endpoint (default https://mapexporter.app/mcp; plain http only for localhost)
+  MAPEXPORTER_TIMEOUT_MS  Total time limit per remote request in ms (default 200000)
 `;
 
 /** Turns CLI args for a data command into the tool name and its arguments. */
@@ -63,12 +64,17 @@ export function buildToolCall(commandName, args) {
   const toolArguments = { [command.positional]: positionals[0] };
   for (const [flag, kind] of Object.entries(command.options)) {
     if (values[flag] === undefined) continue;
-    toolArguments[flag.replaceAll('-', '_')] = kind === 'integer' ? Number(values[flag]) : values[flag];
+    toolArguments[flag.replaceAll('-', '_')] = kind === 'integer' ? parseInteger(flag, values[flag]) : values[flag];
   }
   return { name: command.tool, arguments: toolArguments, format: values.csv ? 'csv' : 'json' };
 }
 
 export class UsageError extends Error {}
+
+function parseInteger(flag, raw) {
+  if (!/^-?\d+$/.test(raw) || !Number.isSafeInteger(Number(raw))) throw new UsageError(`--${flag} must be an integer, got ${JSON.stringify(raw)}`);
+  return Number(raw);
+}
 
 function toolResultData(result) {
   if (result.structuredContent !== undefined) return result.structuredContent;

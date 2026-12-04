@@ -148,10 +148,11 @@ Returns `photos[{url}]`, `returned_count`, `reported_total` (the count Google re
 
 | Variable | Default | Purpose |
 | --- | --- | --- |
-| `MAPEXPORTER_API_KEY` | — | API key, sent as `Authorization: Bearer`. Required for tool calls, not for `initialize` or `tools/list` |
-| `MAPEXPORTER_MCP_URL` | `https://mapexporter.app/mcp` | Remote MCP endpoint to forward to |
+| `MAPEXPORTER_API_KEY` | — | API key, sent as `Authorization: Bearer` with `tools/call` only. Required for tool calls, not for `initialize` or `tools/list` |
+| `MAPEXPORTER_MCP_URL` | `https://mapexporter.app/mcp` | Remote MCP endpoint to forward to. The key is only sent over `https://`, or plain `http://` to `localhost`, `127.0.0.1` or `[::1]` |
+| `MAPEXPORTER_TIMEOUT_MS` | `200000` | Total time limit per remote request, in milliseconds |
 
-Requests carry the header `User-Agent: google-maps-scraper-mcp/<version>`.
+Requests carry the header `User-Agent: google-maps-scraper-mcp/<version> (+https://github.com/Elvarenti/google-maps-scraper-mcp)` and ask for `Accept: application/json`. The API key is replaced with `[REDACTED]` in every error message. An MCP client can stop a running tool call with `notifications/cancelled`.
 
 ## Development
 

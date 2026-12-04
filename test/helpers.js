@@ -2,7 +2,8 @@ import http from 'node:http';
 
 /**
  * Starts a local stand-in for the remote MCP endpoint.
- * `reply(body, headers)` returns `{ status, json }` or `{ status, text }`.
+ * `reply(body, headers)` returns `{ status, json }`, `{ status, text, contentType }`,
+ * or a function that takes over the raw `res` (to stall or drop the connection).
  */
 export async function startMockRemote(reply) {
   const requests = [];
@@ -12,8 +13,10 @@ export async function startMockRemote(reply) {
     req.on('end', () => {
       const body = JSON.parse(raw);
       requests.push({ method: req.method, headers: req.headers, body });
-      const { status = 200, json, text } = reply(body, req.headers);
-      res.writeHead(status, { 'Content-Type': json === undefined ? 'text/plain' : 'application/json' });
+      const answer = reply(body, req.headers);
+      if (typeof answer === 'function') return answer(res);
+      const { status = 200, json, text, contentType = json === undefined ? 'text/plain' : 'application/json' } = answer;
+      res.writeHead(status, { 'Content-Type': contentType });
       res.end(json === undefined ? text : JSON.stringify(json));
     });
   });
@@ -21,7 +24,11 @@ export async function startMockRemote(reply) {
   return {
     url: `http://127.0.0.1:${server.address().port}/mcp`,
     requests,
-    close: () => new Promise((resolve) => server.close(resolve)),
+    close: () => {
+      const closed = new Promise((resolve) => server.close(resolve));
+      server.closeAllConnections();
+      return closed;
+    },
   };
 }
 
@@ -43,4 +50,20 @@ export function mapExporterLike(callResult) {
 export function collect() {
   let text = '';
   return { write: (chunk) => ((text += chunk), true), get text() { return text; } };
+}
+
+/** Sends headers and half of a declared body, then drops the connection. */
+export function dropMidBody(res) {
+  res.writeHead(200, { 'Content-Type': 'application/json', 'Content-Length': '1000' });
+  res.write('{"jsonrpc":"2.0",');
+  setTimeout(() => res.destroy(), 10);
+}
+
+/** Resolves once `predicate()` is truthy, polling every few milliseconds. */
+export async function waitFor(predicate, timeoutMs = 2000) {
+  const deadline = Date.now() + timeoutMs;
+  while (!predicate()) {
+    if (Date.now() > deadline) throw new Error('waitFor timed out');
+    await new Promise((resolve) => setTimeout(resolve, 5));
+  }
 }
