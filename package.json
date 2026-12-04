@@ -1,0 +1,47 @@
+{
+  "name": "google-maps-scraper-mcp",
+  "version": "1.0.0",
+  "description": "Google Maps scraper MCP server (stdio) and CLI for MapExporter: search places, read reviews and public photos as JSON or CSV.",
+  "keywords": [
+    "google-maps",
+    "google-maps-scraper",
+    "google-maps-api",
+    "google-maps-reviews",
+    "places",
+    "scraper",
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "claude",
+    "cursor",
+    "cline",
+    "cli",
+    "mapexporter"
+  ],
+  "homepage": "https://mapexporter.app/google-maps-scraper-mcp/",
+  "bugs": {
+    "url": "https://github.com/Elvarenti/google-maps-scraper-mcp/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Elvarenti/google-maps-scraper-mcp.git"
+  },
+  "license": "MIT",
+  "author": "MapExporter (https://mapexporter.app/)",
+  "mcpName": "app.mapexporter/mapexporter",
+  "type": "module",
+  "bin": {
+    "google-maps-scraper-mcp": "src/cli.js",
+    "mapexporter": "src/cli.js"
+  },
+  "files": [
+    "src"
+  ],
+  "engines": {
+    "node": ">=18.3"
+  },
+  "scripts": {
+    "start": "node src/cli.js",
+    "test": "node --test test/*.test.js"
+  }
+}

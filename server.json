@@ -1,0 +1,44 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "app.mapexporter/mapexporter",
+  "title": "MapExporter Google Maps",
+  "description": "Search Google Maps places and read business reviews and public photos as JSON (OAuth or API key).",
+  "version": "1.1.0",
+  "websiteUrl": "https://mapexporter.app/google-maps-scraper-mcp/",
+  "repository": {
+    "url": "https://github.com/Elvarenti/google-maps-scraper-mcp",
+    "source": "github"
+  },
+  "icons": [
+    {
+      "src": "https://mapexporter.app/favicon.svg",
+      "mimeType": "image/svg+xml",
+      "sizes": ["any"]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mapexporter.app/mcp"
+    }
+  ],
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "google-maps-scraper-mcp",
+      "version": "1.0.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "MAPEXPORTER_API_KEY",
+          "description": "MapExporter API key from https://mapexporter.app/dashboard/api/",
+          "isRequired": true,
+          "isSecret": true,
+          "format": "string"
+        }
+      ]
+    }
+  ]
+}
