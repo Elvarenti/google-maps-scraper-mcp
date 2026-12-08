@@ -1,6 +1,7 @@
 # Google Maps Scraper MCP Server & CLI
 
 [![npm](https://img.shields.io/npm/v/google-maps-scraper-mcp)](https://www.npmjs.com/package/google-maps-scraper-mcp)
+[![Glama MCP server](https://glama.ai/mcp/servers/Elvarenti/google-maps-scraper-mcp/badges/score.svg)](https://glama.ai/mcp/servers/Elvarenti/google-maps-scraper-mcp)
 [![test](https://github.com/Elvarenti/google-maps-scraper-mcp/actions/workflows/test.yml/badge.svg)](https://github.com/Elvarenti/google-maps-scraper-mcp/actions/workflows/test.yml)
 [![license: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
@@ -153,6 +154,12 @@ Returns `photos[{url}]`, `returned_count`, `reported_total` (the count Google re
 | `MAPEXPORTER_TIMEOUT_MS` | `200000` | Total time limit per remote request, in milliseconds |
 
 Requests carry the header `User-Agent: google-maps-scraper-mcp/<version> (+https://github.com/Elvarenti/google-maps-scraper-mcp)` and ask for `Accept: application/json`. The API key is replaced with `[REDACTED]` in every error message. An MCP client can stop a running tool call with `notifications/cancelled`.
+
+## Try on Glama
+
+Browse the full tool schemas, check the quality score, or test this server online with [MCP Inspector](https://glama.ai/mcp/inspector) on the [Glama MCP server listing](https://glama.ai/mcp/servers/Elvarenti/google-maps-scraper-mcp).
+
+[![Elvarenti/google-maps-scraper-mcp MCP server](https://glama.ai/mcp/servers/Elvarenti/google-maps-scraper-mcp/badges/score.svg)](https://glama.ai/mcp/servers/Elvarenti/google-maps-scraper-mcp)
 
 ## Development
 
