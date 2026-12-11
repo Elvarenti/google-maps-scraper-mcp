@@ -174,6 +174,8 @@ node src/cli.js tools     # run from source
 
 - [Google Maps Scraper API](https://mapexporter.app/google-maps-scraper-api/), [Reviews API](https://mapexporter.app/google-maps-reviews-scraper-api/) and [Photos API](https://mapexporter.app/google-maps-photos-api/): the same data over REST, described in [openapi.json](https://mapexporter.app/openapi.json)
 - [google-maps-scraper-examples](https://github.com/Elvarenti/google-maps-scraper-examples): Python and Node.js examples for the REST API
+- [mapexporter-python](https://github.com/Elvarenti/mapexporter-python): official zero-dependency Python SDK and CLI for the same API
+- [How to scrape Google Maps with Python](https://mapexporter.app/guides/scrape-google-maps-python/): step-by-step guide with review pagination and CSV export
 
 ## License
 
