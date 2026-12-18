@@ -17,7 +17,7 @@ It is a thin, dependency-free proxy (about 300 lines of Node.js). It exposes exa
 
 Sign in and create a key (it starts with `maps_`) on the [API dashboard](https://mapexporter.app/dashboard/api/), then pass it as `MAPEXPORTER_API_KEY`.
 
-The Free plan includes **20 requests per month**. Each successful `search_places`, `list_reviews` or `list_photos` call uses one request, whatever the number of pages, reviews or photos returned; failed calls are not counted. Paid plans are on the [pricing page](https://mapexporter.app/pricing/).
+The Free plan includes **100 requests per month**. Each successful `search_places`, `list_reviews` or `list_photos` call uses one request, whatever the number of pages, reviews or photos returned; failed calls are not counted. Paid plans are on the [pricing page](https://mapexporter.app/pricing/).
 
 Listing the tools does not need a key, so MCP clients and directories can inspect the server before you sign up.
 
